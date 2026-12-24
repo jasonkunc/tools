@@ -539,7 +539,11 @@
          */
         function getContrastColor(r, g, b) {
             const luminance = calculateLuminance(r, g, b);
-            return luminance > 0.5 ? '#000000' : '#FFFFFF';
+            // WCAG contrast ratio; the higher choice is always at least 4.58:1
+            const contrastWithBlack = (luminance + 0.05) / 0.05;
+            const contrastWithWhite = 1.05 / (luminance + 0.05);
+
+            return contrastWithBlack >= contrastWithWhite ? '#000000' : '#FFFFFF';
         }
 
         /**
